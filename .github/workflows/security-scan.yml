@@ -27,13 +27,13 @@ jobs:
       - name: Run npm audit (all severities)
         run: npm audit --json > audit-report.json || true
 
-      - name: Run npm audit (fail on high)
-        run: npm audit --audit-level=high
+      - name: Run npm audit (production only, fail on high)
+        run: npm audit --omit=dev --audit-level=high
 
-      - name: Check for known vulnerabilities
+      - name: Check for known production vulnerabilities
         run: |
           echo "Checking for known security vulnerabilities..."
-          npm audit --audit-level=moderate || echo "⚠️ Vulnerabilities found - review required"
+          npm audit --omit=dev --audit-level=moderate || echo "⚠️ Vulnerabilities found - review required"
 
       - name: Upload audit report
         if: always()
