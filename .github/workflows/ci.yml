@@ -26,7 +26,7 @@ jobs:
         continue-on-error: true
 
       - name: Run npm audit (production only)
-        run: npm audit --production --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
 
   # Dependency check job
   dependency-check:
